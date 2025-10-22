@@ -1,0 +1,51 @@
+diff_drive_node:
+  ros__parameters:
+    # 机器人物理参数
+    wheel_base: 0.129                 # 轮距 (m)
+    wheel_radius: 0.033                # 轮子半径 (m)
+    ticks_per_revolution: 1760        # 电机编码器每转脉冲数
+
+    # 运动约束
+    max_linear_velocity: 0.5          # 最大线速度 (m/s)
+    max_angular_velocity: 2.5         # 最大角速度 (rad/s)
+    max_pwm: 300                      # 电机最大PWM值
+    min_pwm_move: 45                  # 能使电机稳定转动的最小PWM值
+
+    # 串口配置
+    hall_port: "/dev/ttyS1"
+    hall_baudrate: 115200
+    imu_port: "/dev/ttyACM0"
+    imu_baudrate: 115200
+    motor_port: "/dev/ttyS1"          # 注意: 电机和霍尔共用一个串口
+    motor_baudrate: 115200
+
+    # ROS话题和坐标系名称
+    odom_topic: "/odom_wheel"
+    imu_topic: "/imu"
+    cmd_vel_topic: "/cmd_vel"
+    odom_frame_id: "odom"
+    base_frame_id: "base_footprint"
+    imu_frame_id: "imu_link"
+
+    # 发布频率
+    odom_publish_rate: 30.0           # odom发布频率 (Hz)
+
+    # 传感器分辨率
+    accel_resolution: 0.000122        # 加速度分辨率 g/LSB
+    gyro_resolution: 0.015259         # 角速度分辨率 °/s/LSB
+
+    # --- 新增: IMU零偏校准参数 ---
+    # 将IMU水平静置后，读取稳定输出的原始值填入此处
+    accel_offset: [578, 557, 83]      # 加速度零偏 [ax, ay, az] (原始值)
+    gyro_offset: [-428, 755, 5]       # 陀螺仪零偏 [gx, gy, gz] (原始值)
+
+ir_sensor_node:
+  ros__parameters:
+    # 串口配置
+    port: "/dev/ttyUSB1"
+    baud_rate: 115200
+
+    # 红外传感器物理参数
+    min_range: 0.02      # 最小检测距离 (m)
+    max_range: 0.30      # 最大检测距离 (m)
+    field_of_view: 35.0  # 检测角度 (degrees)
